@@ -187,3 +187,10 @@ caption { text-align: left; padding: 6px 2px; color: var(--mu); font-size: 12px;
 .checks { display: grid; gap: 4px; }
 .checks label { display: flex; gap: 8px; align-items: center; font-size: 13px; cursor: pointer; }
 .colchecks { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 12px; max-height: 260px; overflow: auto; padding: 6px; border: 1px solid var(--line); border-radius: var(--r-sm); }
+
+.progress { height: 6px; border-radius: 3px; background: var(--glass-2); overflow: hidden; margin-top: 8px; }
+.progress span { display: block; height: 100%; background: linear-gradient(90deg, #f2c14e, var(--blue)); transition: width .3s ease; }
+.caret { display: inline-block; width: 7px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--gold); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.factlist { margin: 6px 0 10px; padding-left: 18px; font-size: 13.5px; line-height: 1.55; max-width: 80ch; }
+.factlist li { margin: 2px 0; }

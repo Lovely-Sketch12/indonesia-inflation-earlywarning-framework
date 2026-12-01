@@ -28,6 +28,8 @@ export interface Summary { id: string; en: string; source: 'llm' | 'template'; f
 export interface Summaries {
   model: string; generated: string; as_of: string
   range_presets: { id: string; start: string; end: string; label_id: string; label_en: string }[]
+  browser?: { system: string; task: Record<string, string>; materiality_pp: number; fc_start: string; cat_en: Record<string, string>
+    grp: Record<string, string>; lbl_id: Record<string, string>; id_repl: [string, string][] }
   summaries: Record<string, Summary>
 }
 
