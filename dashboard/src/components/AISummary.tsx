@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Sparkles, FileText, Cpu, Square, RotateCcw, Download as DlIcon } from 'lucide-react'
 import { useApp } from '../state'
 import { t, fmtMonth } from '../i18n'
-import { monthsBetween, type Summaries } from '../data'
+import { monthsBetween, decode, type Summaries } from '../data'
 import { RangePicker } from './ui'
 import { context, rangeFacts, type RangeKind } from '../ai/facts'
 import { numbersOk, template, factLines } from '../ai/check'
@@ -72,7 +72,7 @@ export default function AISummary({ sums, viewKey, rangeKind, rangeSuffix = '' }
   )
   const listBox = (l: string[]) => <ul className="factlist">{l.map((x, i) => <li key={i}>{x}</li>)}</ul>
   const factsBox = (f: string[]) => (
-    <details className="facts"><summary>{t('factsUsed', lang)} ({f.length})</summary><ul>{f.map((x, i) => <li key={i}>{x}</li>)}</ul></details>
+    <details className="facts"><summary>{t('factsUsed', lang)} ({f.length})</summary><ul>{f.map((x, i) => <li key={i}>{decode(x)}</li>)}</ul></details>
   )
   return (
     <section className="panel" aria-labelledby={`ai-${viewKey}`}>
@@ -94,7 +94,7 @@ export default function AISummary({ sums, viewKey, rangeKind, rangeSuffix = '' }
         </>
       )}
       {!isFree && (pre ? (
-        <>{pre.source === 'template' && br ? listBox(factLines(pre.facts, br, lang)) : <p className="ai-text">{lang === 'id' ? pre.id : pre.en}</p>}
+        <>{pre.source === 'template' && br ? listBox(factLines(pre.facts, br, lang)) : <p className="ai-text">{decode(lang === 'id' ? pre.id : pre.en)}</p>}
           {chip(pre.source)}{pre.source === 'template' && <p className="note">{t('fbColab', lang)}</p>}{factsBox(pre.facts)}</>
       ) : <p className="muted">{t('noSummary', lang)}</p>)}
       {isFree && (

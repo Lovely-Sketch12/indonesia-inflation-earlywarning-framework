@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { useApp } from '../state'
 import { t, fmtMonth, fmtDate, fmtPct } from '../i18n'
-import { useData, monthKey, type Meta, type Rules, type Summaries } from '../data'
+import { useData, monthKey, decode, type Meta, type Rules, type Summaries } from '../data'
 import Chart, { base, axis, type Tokens } from '../components/Chart'
 import { Seg, Panel, RangePicker, useRange, GROUP_LABEL, topicLabel } from '../components/ui'
 import AISummary from '../components/AISummary'
@@ -121,14 +121,14 @@ export default function News({ meta, rules, sums }: { meta: Meta; rules: Rules; 
                   <h3>{t('digestWords', lang)}</h3>
                   <div className="words">{dg.terms.map(w => <span className="chip" key={w.k}>{w.k} <span className="muted">{w.n}</span></span>)}</div>
                   <ul className="hl">{dg.titles.map(x => (
-                    <li key={x.url}><a href={safeUrl(x.url)} target="_blank" rel="noopener noreferrer">{x.title} <ExternalLink size={12} aria-hidden="true" /></a>
+                    <li key={x.url}><a href={safeUrl(x.url)} target="_blank" rel="noopener noreferrer">{decode(x.title)} <ExternalLink size={12} aria-hidden="true" /></a>
                       <div className="meta">{x.domain}, {fmtDate(x.dt, lang)}</div></li>))}</ul>
                 </>
               ) : <p className="muted">{t('noHeadlines', lang)}</p>}
             </Panel>
             <Panel title={t('headlinesTitle', lang)} note={t('headlinesNote', lang)}>
               {heads.length ? <ul className="hl">{heads.map(x => (
-                <li key={x.url}><a href={safeUrl(x.url)} target="_blank" rel="noopener noreferrer">{x.title} <ExternalLink size={12} aria-hidden="true" /></a>
+                <li key={x.url}><a href={safeUrl(x.url)} target="_blank" rel="noopener noreferrer">{decode(x.title)} <ExternalLink size={12} aria-hidden="true" /></a>
                   <div className="meta">{x.domain}, {GROUP_LABEL[x.group]?.[lang] ?? x.group}, {fmtDate(x.dt, lang)}</div></li>))}</ul>
                 : <p className="muted">{t('noHeadlines', lang)}</p>}
             </Panel>

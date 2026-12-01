@@ -78,3 +78,8 @@ export function ruleParts(rules: Rules, rid: string | null | undefined) {
   const find = (o: Record<string, RuleLayer>, id: string) => Object.values(o).find(v => v.id === id)
   return { intensity: find(rules.intensity, p[0]), area: find(rules.areas, p[1]), topic: p[2] ? find(rules.topics, p[2]) : undefined }
 }
+
+/** Headlines from GDELT can carry HTML entities (e.g. &#x2014;); show them as characters, never as HTML. */
+const ENT: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
+export const decode = (s: string) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) =>
+  e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : ENT[e.toLowerCase()] ?? m)
