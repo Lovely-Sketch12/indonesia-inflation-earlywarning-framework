@@ -122,7 +122,7 @@ export function rangeFacts(c: Ctx, kind: RangeKind, s: string, e: string, h: 1 |
     const err = k.map(f => f.pred - f.actual!)
     const wi = err.reduce((bi, v, i) => (Math.abs(v) > Math.abs(err[bi]) ? i : bi), 0), w = k[wi]
     lines.push(`months with forecast and outcome: ${k.length}`, `mean absolute error: ${mean(err.map(Math.abs)).toFixed(2)} pp; RMSE: ${Math.sqrt(mean(err.map(v => v * v))).toFixed(2)} pp`,
-      `mean error (forecast minus actual): ${sgn(mean(err), 2)} pp`, `largest miss: ${mo(w.target_month)} forecast ${f2(w.pred)}% vs actual ${f2(w.actual)}%`,
+      `mean error (forecast minus actual): ${sgn(mean(err), 2)} pp`, `largest miss: ${mo(w.target_month)} forecast ${f2(w.pred)}% vs actual ${f2(w.actual)}% (miss ${sgn(w.pred - w.actual!, 2)} pp)`,
       'warnings: ' + (['Low', 'Medium', 'High'] as const).map(x => `${x} ${z.filter(f => f.warning === x).length}`).join(', '))
     const hi = k.filter(f => f.actual_level === 'High')
     if (hi.length) lines.push(`High months caught: ${hi.filter(f => f.warning === 'High').length} of ${hi.length}`)

@@ -5,7 +5,7 @@ import { t, fmtMonth } from '../i18n'
 import { monthsBetween, decode, type Summaries } from '../data'
 import { RangePicker } from './ui'
 import { context, rangeFacts, type RangeKind } from '../ai/facts'
-import { numbersOk, template, factLines } from '../ai/check'
+import { numbersOk, template, factLines, contentCheck } from '../ai/check'
 import * as AI from '../ai/engine'
 
 interface Result { text: string; source: 'browser' | 'template'; model?: string; facts: string[]; note?: string; list?: string[] }
@@ -54,8 +54,10 @@ export default function AISummary({ sums, viewKey, rangeKind, rangeSuffix = '' }
       const out = await AI.write(system, user, setLive, abort.current.signal)
       if (out.end === 'done' && out.text.trim()) {
         const chk = numbersOk(out.text, facts)
-        if (chk.ok) results.set(fkey, { text: out.text.trim(), source: 'browser', model: AI.currentModel(), facts })
-        else fallback(`${t('fbNumbers', lang)} ${chk.bad.slice(0, 4).join(', ')}`)
+        const cc = chk.ok ? contentCheck(out.text, lang, facts) : null
+        if (chk.ok && !cc) results.set(fkey, { text: out.text.trim(), source: 'browser', model: AI.currentModel(), facts })
+        else if (!chk.ok) fallback(`${t('fbNumbers', lang)} ${chk.bad.slice(0, 4).join(', ')}`)
+        else fallback(`${t('fbContent', lang)} (${cc})`)
       } else fallback(t(out.end === 'timeout' ? 'fbTimeout' : out.end === 'cancel' ? 'fbCancel' : 'fbError', lang))
     } catch {
       results.delete(fkey)

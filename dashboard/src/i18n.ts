@@ -74,6 +74,7 @@ const T = {
   fbUnsupported: { id: 'Browser ini tidak mendukung AI, jadi ditampilkan ringkasan fakta.', en: 'This browser cannot run the AI, so the fact summary is shown.' },
   fbLoad: { id: 'Model AI gagal dimuat, jadi ditampilkan ringkasan fakta.', en: 'The AI model failed to load, so the fact summary is shown.' },
   fbNumbers: { id: 'Teks AI memuat angka yang tidak ada di fakta, jadi ditampilkan ringkasan fakta. Angka:', en: 'The AI text contained numbers not in the facts, so the fact summary is shown. Numbers:' },
+  fbContent: { id: 'Teks AI tidak lolos pemeriksaan isi (bahasa, label, makna, atau bulan), jadi ditampilkan ringkasan fakta.', en: 'The AI text failed the content check (language, label, meaning or month), so the fact summary is shown.' },
   fbTimeout: { id: 'AI melewati batas 45 detik, jadi ditampilkan ringkasan fakta.', en: 'The AI took longer than 45 seconds, so the fact summary is shown.' },
   fbCancel: { id: 'Dibatalkan; ditampilkan ringkasan fakta.', en: 'Cancelled; the fact summary is shown.' },
   fbError: { id: 'AI mengalami galat, jadi ditampilkan ringkasan fakta.', en: 'The AI failed, so the fact summary is shown.' },

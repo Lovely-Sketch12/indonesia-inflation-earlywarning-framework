@@ -50,3 +50,35 @@ export function factLines(facts: string[], br: Br, lang: 'id' | 'en'): string[] 
     return lang === 'id' ? toId(x, br) : x
   }).map(x => x.charAt(0).toUpperCase() + x.slice(1))
 }
+
+// Content checks (port of Step 14 content_check), for one language at a time.
+const EN_W = new Set('the and of with by in on to for as amid after over driven upward downward review which was were appears apparently from this that these is are has have due while its'.split(' '))
+const ID_W = new Set('dan yang dengan tampaknya untuk pada dari ini adalah karena sebesar menjadi tersebut juga'.split(' '))
+const MONTHS: Record<string, number> = {}
+'januari februari maret april mei juni juli agustus september oktober november desember'.split(' ').forEach((m, i) => (MONTHS[m] = i + 1))
+'january february march april may june july august september october november december'.split(' ').forEach((m, i) => (MONTHS[m] = i + 1))
+'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').forEach((m, i) => (MONTHS[m] = i + 1))
+Object.assign(MONTHS, { agu: 8, ags: 8, okt: 10, des: 12 })
+const FLIPS: [RegExp, string][] = [
+  [/\b(menang|kemenangan|memenangkan|victory|victories|won|wins|win|winning)\b/i, 'won'], [/\b(kalah|kekalahan|defeat|defeated|defeats|lost|loses|loss)\b/i, 'lost'],
+  [/\b(setuju|menyetujui|disetujui|persetujuan|approve|approves|approved|approval)\b/i, 'approved'], [/\b(tolak|menolak|ditolak|penolakan|reject|rejects|rejected|rejection)\b/i, 'rejected']]
+const pad = (n: number) => String(n).padStart(2, '0')
+function monthsIn(t: string): Set<string> {
+  const out = new Set<string>()
+  for (const m of t.matchAll(/\b(\d{1,2})\/(\d{4})\b/g)) { const a = Number(m[1]); if (a >= 1 && a <= 12) out.add(`${pad(a)}/${m[2]}`) }
+  for (const m of t.matchAll(/\b([A-Za-z]{3,9}) (\d{4})\b/g)) { const k = MONTHS[m[1].toLowerCase()]; if (k) out.add(`${pad(k)}/${m[2]}`) }
+  return out
+}
+/** null if the text passes; otherwise the reason. */
+export function contentCheck(text: string, lang: 'id' | 'en', facts: string[]): string | null {
+  const words = text.toLowerCase().match(/[a-z]+/g) ?? []
+  if (lang === 'id' && words.filter(w => EN_W.has(w)).length >= 3) return 'language'
+  if (lang === 'en' && words.filter(w => ID_W.has(w)).length >= 3) return 'language'
+  const j = facts.join(' ')
+  if (/retrospe/i.test(text) && !/(?<!not )retrospective/.test(j)) return 'retrospective'
+  if (facts.some(l => l.startsWith('wording: no actual')) && /\b(tampaknya|didorong|dipicu|appears?|apparently|driven|triggered)\b/i.test(text)) return 'cause words'
+  for (const [rx, lab] of FLIPS) if (rx.test(text) && !rx.test(j)) return `meaning: ${lab}`
+  const have = monthsIn(j), miss = [...monthsIn(text)].filter(m => !have.has(m))
+  if (miss.length && have.size) return `month: ${miss.slice(0, 3).join(', ')}`
+  return null
+}
