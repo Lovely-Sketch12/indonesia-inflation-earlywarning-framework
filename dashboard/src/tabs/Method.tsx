@@ -2,6 +2,7 @@ import { ClipboardCheck } from 'lucide-react'
 import { useApp } from '../state'
 import { fmtDate, fmtMonth } from '../i18n'
 import type { Meta, Rules } from '../data'
+import DemoReady from '../components/DemoReady'
 
 const REPO = 'https://github.com/Lovely-Sketch12/indonesia-inflation-earlywarning-framework'
 const EVAL_FORM = ''   // Google Form (SUS + expert questions): link added when ready
@@ -54,6 +55,7 @@ export default function Method({ meta, rules }: { meta: Meta; rules: Rules }) {
         <h3>{c.s8}</h3><ul>{c.l8.map(x => <li key={x}>{x}</li>)}</ul>
       </section>
       <div className="grid" style={{ alignContent: 'start' }}>
+        <DemoReady />
         <section className="panel prose">
           <h3 style={{ marginTop: 0 }}>{c.s11}</h3><p>{c.p11}</p>
           {EVAL_FORM ? <a className="btn gold" href={EVAL_FORM} target="_blank" rel="noopener noreferrer"><ClipboardCheck size={16} aria-hidden="true" />{c.btn}</a>

@@ -3,6 +3,7 @@ import { LayoutDashboard, TrendingUp, Activity, Newspaper, Landmark, Target, Boo
 import { useApp, type Tab } from '../state'
 import { t, type Lang, type Key } from '../i18n'
 import type { Level } from '../data'
+import PwaControls from './Pwa'
 
 const TABS: { id: Tab; key: Key; Icon: typeof LayoutDashboard }[] = [
   { id: 'overview', key: 'tabOverview', Icon: LayoutDashboard },
@@ -73,7 +74,7 @@ export function MonthPicker({ value, months, onChange, label }: { value: string;
   )
 }
 
-export function TopBar({ months, onDownload }: { months: string[]; onDownload?: () => void }) {
+export function TopBar({ months, onDownload, asOf }: { months: string[]; onDownload?: () => void; asOf?: string }) {
   const { lang, tab, month, setMonth } = useApp()
   const key = TABS.find(x => x.id === tab)!.key
   return (
@@ -83,6 +84,7 @@ export function TopBar({ months, onDownload }: { months: string[]; onDownload?: 
         <p className="muted small">{t('appTitle', lang)}</p>
       </div>
       <div className="controls">
+        <PwaControls asOf={asOf} />
         {months.length > 0 && <MonthPicker value={month} months={months} onChange={setMonth} label={t('month', lang)} />}
         {onDownload && <button className="btn" onClick={onDownload}><Download size={16} aria-hidden="true" />{t('download', lang)}</button>}
         <LangToggle />

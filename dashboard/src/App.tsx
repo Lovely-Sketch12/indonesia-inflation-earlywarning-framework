@@ -24,7 +24,7 @@ function Body() {
     <div className="shell">
       <Sidebar />
       <main className="main" id="main">
-        <TopBar months={months} onDownload={data ? () => setDl(true) : undefined} />
+        <TopBar months={months} onDownload={data ? () => setDl(true) : undefined} asOf={data?.[0].as_of} />
         {error && <div className="panel placeholder"><p>{t('loadError', lang)}</p></div>}
         {!error && !data && <div className="panel placeholder"><p className="muted">{t('loading', lang)}</p></div>}
         {data && month && (() => {

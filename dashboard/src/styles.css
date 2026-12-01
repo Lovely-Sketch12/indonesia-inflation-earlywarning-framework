@@ -194,3 +194,7 @@ caption { text-align: left; padding: 6px 2px; color: var(--mu); font-size: 12px;
 @keyframes blink { 50% { opacity: 0; } }
 .factlist { margin: 6px 0 10px; padding-left: 18px; font-size: 13.5px; line-height: 1.55; max-width: 80ch; }
 .factlist li { margin: 2px 0; }
+.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.checklist li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
