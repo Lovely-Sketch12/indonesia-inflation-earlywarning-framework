@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { LayoutDashboard, TrendingUp, Activity, Newspaper, Landmark, Target, BookOpen, Sun, Moon, PanelLeftClose, PanelLeftOpen, ChevronLeft, ChevronRight, ShieldCheck, ShieldAlert, ShieldX } from 'lucide-react'
+import { LayoutDashboard, TrendingUp, Activity, Newspaper, Landmark, Target, BookOpen, Sun, Moon, PanelLeftClose, PanelLeftOpen, ChevronLeft, ChevronRight, ShieldCheck, ShieldAlert, ShieldX, Download } from 'lucide-react'
 import { useApp, type Tab } from '../state'
 import { t, type Lang, type Key } from '../i18n'
 import type { Level } from '../data'
@@ -73,7 +73,7 @@ export function MonthPicker({ value, months, onChange, label }: { value: string;
   )
 }
 
-export function TopBar({ months }: { months: string[] }) {
+export function TopBar({ months, onDownload }: { months: string[]; onDownload?: () => void }) {
   const { lang, tab, month, setMonth } = useApp()
   const key = TABS.find(x => x.id === tab)!.key
   return (
@@ -84,6 +84,7 @@ export function TopBar({ months }: { months: string[] }) {
       </div>
       <div className="controls">
         {months.length > 0 && <MonthPicker value={month} months={months} onChange={setMonth} label={t('month', lang)} />}
+        {onDownload && <button className="btn" onClick={onDownload}><Download size={16} aria-hidden="true" />{t('download', lang)}</button>}
         <LangToggle />
         <div className="logos">
           <img src={import.meta.env.BASE_URL + 'assets/logo-binus.jpg'} alt="BINUS University" />

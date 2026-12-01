@@ -5,21 +5,21 @@ import { t, fmtMonth } from '../i18n'
 import type { Summaries } from '../data'
 
 /** AI summary panel: monthly mode (default, shown at once) or a preset range. */
-export default function AISummary({ sums, viewKey, rangeKind }: { sums: Summaries; viewKey: string; rangeKind: string }) {
+export default function AISummary({ sums, viewKey, rangeKind, rangeSuffix = '' }: { sums: Summaries; viewKey: string; rangeKind?: string; rangeSuffix?: string }) {
   const { lang } = useApp()
   const [mode, setMode] = useState<'monthly' | 'range'>('monthly')
   const [preset, setPreset] = useState(sums.range_presets[0]?.id ?? '')
   const p = sums.range_presets.find(x => x.id === preset)
-  const key = mode === 'monthly' ? viewKey : p ? `range|${rangeKind}|${p.start}|${p.end}` : ''
+  const key = mode === 'monthly' || !rangeKind ? viewKey : p ? `range|${rangeKind}|${p.start}|${p.end}${rangeSuffix}` : ''
   const s = sums.summaries[key]
   return (
     <section className="panel" aria-labelledby="ai-h">
       <div className="panel-head">
         <h2 id="ai-h"><Sparkles size={16} style={{ verticalAlign: '-2px', marginRight: 6 }} aria-hidden="true" />{t('aiTitle', lang)}</h2>
-        <div className="seg" role="group" aria-label={t('aiTitle', lang)}>
+        {rangeKind && <div className="seg" role="group" aria-label={t('aiTitle', lang)}>
           <button aria-pressed={mode === 'monthly'} onClick={() => setMode('monthly')}>{t('modeMonthly', lang)}</button>
           <button aria-pressed={mode === 'range'} onClick={() => setMode('range')}>{t('modeRange', lang)}</button>
-        </div>
+        </div>}
       </div>
       {mode === 'range' && (
         <>

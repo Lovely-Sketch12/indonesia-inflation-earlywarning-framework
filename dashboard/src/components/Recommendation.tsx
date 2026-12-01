@@ -3,7 +3,7 @@ import { t, type Key } from '../i18n'
 import { ruleParts, type Rules } from '../data'
 
 /** The three rule layers behind a recommendation, with references. */
-export default function Recommendation({ rules, rid, retrospective }: { rules: Rules; rid: string | null | undefined; retrospective: boolean }) {
+export default function Recommendation({ rules, rid, retrospective, sub }: { rules: Rules; rid: string | null | undefined; retrospective: boolean; sub?: string }) {
   const { lang } = useApp()
   const r = ruleParts(rules, rid)
   const fix = (x?: string) => (x ?? '').replace('driver dominan', 'penggerak dominan')      // same term as the AI glossary
@@ -21,7 +21,7 @@ export default function Recommendation({ rules, rid, retrospective }: { rules: R
         <h2 id="rec-h">{t('recTitle', lang)}</h2>
         {rid && <span className="chip" title="Rule ID">{rid}</span>}
       </div>
-      <p className="muted small" style={{ margin: 0 }}>{t(retrospective ? 'recRetro' : 'recFor', lang)}</p>
+      <p className="muted small" style={{ margin: 0 }}>{retrospective ? t('recRetro', lang) : (sub ?? t('recFor', lang))}</p>
       {r ? (
         <ol className="layers" style={{ listStyle: 'none', padding: 0, margin: '10px 0 0' }}>
           {layers.map((l, i) => (

@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react'
 import * as echarts from 'echarts/core'
-import { LineChart, BarChart } from 'echarts/charts'
+import { LineChart, BarChart, ScatterChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, MarkAreaComponent, MarkLineComponent, AxisPointerComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import { useApp } from '../state'
 
-echarts.use([LineChart, BarChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, MarkAreaComponent, MarkLineComponent, AxisPointerComponent, CanvasRenderer])
+echarts.use([LineChart, BarChart, ScatterChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, MarkAreaComponent, MarkLineComponent, AxisPointerComponent, CanvasRenderer])
 
 /** Theme tokens read from CSS so charts follow the light / dark switch. */
 export function tokens() {
@@ -34,7 +34,7 @@ export const axis = (k: Tokens) => ({
   splitLine: { lineStyle: { color: k.line } }, nameTextStyle: { color: k.mu, fontSize: 11 },
 })
 
-export default function Chart({ option, className = 'chart', label }: { option: (k: Tokens) => echarts.EChartsCoreOption; className?: string; label: string }) {
+export default function Chart({ option, className = 'chart', label, onClick }: { option: (k: Tokens) => echarts.EChartsCoreOption; className?: string; label: string; onClick?: (p: { name?: string; dataIndex?: number }) => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const inst = useRef<echarts.ECharts | null>(null)
   const { theme } = useApp()
@@ -46,5 +46,11 @@ export default function Chart({ option, className = 'chart', label }: { option: 
     return () => { ro.disconnect(); inst.current?.dispose(); inst.current = null }
   }, [])
   useEffect(() => { inst.current?.setOption(option(tokens()), { notMerge: true }) }, [option, theme])
+  useEffect(() => {
+    const c = inst.current
+    if (!c || !onClick) return
+    c.on('click', onClick as never)
+    return () => { c.off('click', onClick as never) }
+  }, [onClick])
   return <div ref={ref} className={className} role="img" aria-label={label} />
 }
