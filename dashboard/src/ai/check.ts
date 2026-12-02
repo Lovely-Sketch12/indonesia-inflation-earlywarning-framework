@@ -81,5 +81,11 @@ export function contentCheck(text: string, lang: 'id' | 'en', facts: string[]): 
   for (const [rx, lab] of FLIPS) if (rx.test(text) && !rx.test(j)) return `meaning: ${lab}`
   const have = monthsIn(j), miss = [...monthsIn(text)].filter(m => !have.has(m))
   if (miss.length && have.size) return `month: ${miss.slice(0, 3).join(', ')}`
+  const years = new Set([...j.matchAll(/(?:^|\s)year (\d{4}):/g)].map(m => m[1]))            // range stories: name at least 75% of the years
+  if (years.size >= 3) {
+    const said = new Set(text.match(/\b20\d{2}\b/g) ?? [])
+    const n = [...years].filter(y => said.has(y)).length
+    if (n < 0.75 * years.size) return `coverage: ${n} of ${years.size} years named`
+  }
   return null
 }
