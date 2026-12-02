@@ -52,7 +52,7 @@ export function factLines(facts: string[], br: Br, lang: 'id' | 'en'): string[] 
 }
 
 // Content checks (port of Step 14 content_check), for one language at a time.
-const EN_W = new Set('the and of with by in on to for as amid after over driven upward downward review which was were appears apparently from this that these is are has have due while its'.split(' '))
+const EN_W = new Set('the and of with by in on to for as amid after over driven upward downward review which was were appears apparently from this that these is are has have due while its forecast forecasts outlook driver drivers error'.split(' '))
 const ID_W = new Set('dan yang dengan tampaknya untuk pada dari ini adalah karena sebesar menjadi tersebut juga'.split(' '))
 const MONTHS: Record<string, number> = {}
 'januari februari maret april mei juni juli agustus september oktober november desember'.split(' ').forEach((m, i) => (MONTHS[m] = i + 1))
@@ -75,7 +75,8 @@ export function contentCheck(text: string, lang: 'id' | 'en', facts: string[]): 
   if (lang === 'id' && words.filter(w => EN_W.has(w)).length >= 3) return 'language'
   if (lang === 'en' && words.filter(w => ID_W.has(w)).length >= 3) return 'language'
   const j = facts.join(' ')
-  if (/retrospe/i.test(text) && !/(?<!not )retrospective/.test(j)) return 'retrospective'
+  const pos = text.replace(/\b(bukan|tidak|non|not)[\s-]+retrospe\w*/gi, '')      // "not retrospective" is fine
+  if (/retrospe/i.test(pos) && !/(?<!not )retrospective/.test(j)) return 'retrospective'
   if (facts.some(l => l.startsWith('wording: no actual')) && /\b(tampaknya|didorong|dipicu|appears?|apparently|driven|triggered)\b/i.test(text)) return 'cause words'
   for (const [rx, lab] of FLIPS) if (rx.test(text) && !rx.test(j)) return `meaning: ${lab}`
   const have = monthsIn(j), miss = [...monthsIn(text)].filter(m => !have.has(m))
