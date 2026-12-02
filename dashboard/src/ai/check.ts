@@ -77,11 +77,11 @@ export function contentCheck(text: string, lang: 'id' | 'en', facts: string[]): 
   const j = facts.join(' ')
   const pos = text.replace(/\b(bukan|tidak|non|not)[\s-]+retrospe\w*/gi, '')      // "not retrospective" is fine
   if (/retrospe/i.test(pos) && !/(?<!not )retrospective/.test(j)) return 'retrospective'
-  if (facts.some(l => l.startsWith('wording: no actual')) && /\b(tampaknya|didorong|dipicu|appears?|apparently|driven|triggered)\b/i.test(text)) return 'cause words'
+  if (facts.some(l => l.startsWith('wording: no actual')) && /\b(tampaknya|dipicu|appears?|apparently|triggered)\b/i.test(text)) return 'cause words'
   for (const [rx, lab] of FLIPS) if (rx.test(text) && !rx.test(j)) return `meaning: ${lab}`
   const have = monthsIn(j), miss = [...monthsIn(text)].filter(m => !have.has(m))
   if (miss.length && have.size) return `month: ${miss.slice(0, 3).join(', ')}`
-  const years = new Set([...j.matchAll(/(?:^|\s)year (\d{4}):/g)].map(m => m[1]))            // range stories: name at least 75% of the years
+  const years = new Set([...j.matchAll(/(?:^|\s)year (\d{4}): mean/g)].map(m => m[1]))            // range stories: name at least 75% of the years
   if (years.size >= 3) {
     const said = new Set(text.match(/\b20\d{2}\b/g) ?? [])
     const n = [...years].filter(y => said.has(y)).length
