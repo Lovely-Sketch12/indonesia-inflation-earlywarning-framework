@@ -15,7 +15,9 @@ export const f2 = (v: unknown) => (isNum(v) ? (v >= 0 ? '+' : '') + v.toFixed(2)
 const pc = (v: unknown) => (isNum(v) ? `${(100 * v).toFixed(0)}%` : 'n/a')
 const mo = (iso: string) => `${iso.slice(5, 7)}/${iso.slice(0, 4)}`
 const sgn = (v: number, d: number) => (v >= 0 ? '+' : '') + v.toFixed(d)
-const thou = (v: number) => Math.round(v).toLocaleString('en-US')
+/** Python-style rounding: exact halves go to the even neighbour (16230.5 -> 16230), as in Step 14. */
+const roundEven = (v: number) => { const f = Math.floor(v), d = v - f; return d === 0.5 ? (f % 2 === 0 ? f : f + 1) : Math.round(v) }
+const thou = (v: number) => roundEven(v).toLocaleString('en-US')
 const mean = (a: number[]) => a.reduce((s, x) => s + x, 0) / a.length
 const ym = (iso: string) => iso.slice(0, 7)
 /** pandas value_counts: count descending, ties in first-seen order */

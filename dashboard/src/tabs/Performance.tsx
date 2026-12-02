@@ -57,7 +57,7 @@ export default function Performance({ meta, fc, infl, sums }: { meta: Meta; fc: 
       legend: { ...base(k).legend, top: 0, left: 0 },
       tooltip: { ...base(k).tooltip, trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v: number) => num(v, lang) },
       xAxis: { type: 'category', data: ys, ...ax, splitLine: { show: false } },
-      yAxis: { type: 'value', name: t('axisRmse', lang), nameLocation: 'middle', nameGap: 38, ...ax },
+      yAxis: { type: 'value', name: t('axisRmse', lang), nameLocation: 'middle', nameGap: 38, ...ax, axisLabel: { ...ax.axisLabel, formatter: (v: number) => num(v, lang, 1) } },
       series: [
         { name: String(s?.model ?? t('modelLocked', lang)), type: 'bar', barGap: '10%', itemStyle: { color: k.forecast, borderRadius: [4, 4, 0, 0] }, data: ys.map(y => s?.[y]) },
         { name: String(b?.model ?? t('kBench', lang)), type: 'bar', itemStyle: { color: k.mu, borderRadius: [4, 4, 0, 0] }, data: ys.map(y => b?.[y]) },
