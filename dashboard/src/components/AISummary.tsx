@@ -5,11 +5,23 @@ import { t, fmtMonth } from '../i18n'
 import { monthsBetween, decode, type Summaries } from '../data'
 import { RangePicker } from './ui'
 import { context, rangeFacts, type RangeKind } from '../ai/facts'
-import { numbersOk, template, factLines, contentCheck } from '../ai/check'
+import { numbersOk, template, factLines, contentCheck, modelFacts, copied } from '../ai/check'
 import * as AI from '../ai/engine'
 
 interface Result { text: string; source: 'browser' | 'template'; model?: string; facts: string[]; note?: string; list?: string[] }
 const results = new Map<string, Result>()            // in-memory: the same range is not written twice
+/** Short, readable reason for a failed AI run (shown under the fact summary so a failure can be traced). */
+function reason(e: string | undefined, lang: 'id' | 'en'): string {
+  const L = (id: string, en: string) => (lang === 'id' ? id : en)
+  if (!e) return L('AI tidak menghasilkan teks', 'the AI produced no text')
+  if (/context ?window|ContextWindow/i.test(e)) return L('batas konteks model terlampaui', 'model context limit exceeded')
+  if (/device.*lost|DeviceLost|out of memory|OOM|allocat|GPUBuffer/i.test(e)) return L('memori GPU tidak cukup', 'not enough GPU memory')
+  if (/not ready/i.test(e)) return L('model belum siap', 'model not ready')
+  return e.replace(/^Error:\s*/, '').slice(0, 90)
+}
+const CHECK_ID: Record<string, string> = { language: 'bahasa', copied: 'menyalin fakta', 'driver direction': 'arah penggerak', 'rule month': 'rekomendasi salah bulan',
+  coverage: 'tahun terlewat', month: 'bulan tidak ada di fakta', meaning: 'makna terbalik', 'cause words': 'kata sebab', retrospective: 'label retrospektif' }
+const checkLabel = (cc: string, lang: 'id' | 'en') => (lang === 'en' ? cc : (CHECK_ID[Object.keys(CHECK_ID).find(k => cc.startsWith(k)) ?? ''] ?? cc) + cc.replace(/^[^:]*/, ''))
 
 /** AI summary panel: monthly mode (default, shown at once), preset ranges (written in Colab), or a free range (AI in the browser). */
 export default function AISummary({ sums, viewKey, rangeKind, rangeSuffix = '' }: { sums: Summaries; viewKey: string; rangeKind?: RangeKind; rangeSuffix?: string }) {
@@ -45,20 +57,23 @@ export default function AISummary({ sums, viewKey, rangeKind, rangeSuffix = '' }
     try {
       const c = await context()
       const facts = rangeFacts(c, rangeKind, free[0], free[1], h)
-      const fallback = (note: string) => results.set(fkey, { text: template(facts, c.br, lang), source: 'template', facts, note, list: factLines(facts, c.br, lang) })
-      if (st.s === 'unsupported' || st.s === 'error') { fallback(t('fbUnsupported', lang)); return done() }
-      if (st.s !== 'ready' && !(await AI.prepare())) { fallback(t('fbLoad', lang)); return done() }
+      const newsId = new Map([...c.news.values()].map(n => [n.en, n.id]))
+      const fallback = (note: string) => results.set(fkey, { text: template(facts, c.br, lang), source: 'template', facts, note, list: factLines(facts, c.br, lang, newsId) })
+      if (st.s === 'unsupported' || st.s === 'error') { fallback(`${t('fbUnsupported', lang)}${st.s === 'error' ? ` (${reason(st.why, lang)})` : ''}`); return done() }
+      if (st.s !== 'ready' && !(await AI.prepare())) { fallback(`${t('fbLoad', lang)} (${reason(AI.lastError(), lang)})`); return done() }
       abort.current = new AbortController()
-      const system = `${c.br.system} Answer in ${lang === 'id' ? 'Bahasa Indonesia' : 'English'} only, as plain text without headings or JSON.`
-      const user = `TASK: ${c.br.task[`range_${rangeKind}`]}\nFACTS:\n- ${facts.join('\n- ')}`
+      const mf = modelFacts(facts, c.br, lang, newsId)                // one language: Indonesian facts for an Indonesian summary
+      const system = `${c.br.system} Answer in ${lang === 'id' ? 'Bahasa Indonesia' : 'English'} only, as plain text without headings or JSON. Write sentences in your own words; do not copy the fact lines.`
+      const user = `TASK: ${c.br.task[`range_${rangeKind}`]}\nFACTS:\n- ${mf.join('\n- ')}`
       const out = await AI.write(system, user, setLive, abort.current.signal)
       if (out.end === 'done' && out.text.trim()) {
         const chk = numbersOk(out.text, facts)
-        const cc = chk.ok ? contentCheck(out.text, lang, facts) : null
+        const cc = chk.ok ? (contentCheck(out.text, lang, facts) ?? (copied(out.text, mf) >= 0.5 ? 'copied' : null)) : null
         if (chk.ok && !cc) results.set(fkey, { text: out.text.trim(), source: 'browser', model: AI.currentModel(), facts })
         else if (!chk.ok) fallback(`${t('fbNumbers', lang)} ${chk.bad.slice(0, 4).join(', ')}`)
-        else fallback(`${t('fbContent', lang)} (${cc})`)
-      } else fallback(t(out.end === 'timeout' ? 'fbTimeout' : out.end === 'cancel' ? 'fbCancel' : 'fbError', lang))
+        else fallback(`${t('fbContent', lang)} (${checkLabel(cc!, lang)})`)
+      } else if (out.end === 'error' || out.end === 'done') fallback(`${t('fbError', lang)} (${reason(out.why, lang)})`)
+      else fallback(t(out.end === 'timeout' ? 'fbTimeout' : 'fbCancel', lang))
     } catch {
       results.delete(fkey)
     }
@@ -96,7 +111,7 @@ export default function AISummary({ sums, viewKey, rangeKind, rangeSuffix = '' }
         </>
       )}
       {!isFree && (pre ? (
-        <>{pre.source === 'template' && br ? listBox(factLines(pre.facts, br, lang)) : <p className="ai-text">{decode(lang === 'id' ? pre.id : pre.en)}</p>}
+        <>{pre.source === 'template' && br ? listBox(factLines(pre.facts, br, lang)) : <Prose text={decode(lang === 'id' ? pre.id : pre.en)} />}
           {chip(pre.source)}{pre.source === 'template' && <p className="note">{t('fbColab', lang)}</p>}{factsBox(pre.facts)}</>
       ) : <p className="muted">{t('noSummary', lang)}</p>)}
       {isFree && (
@@ -115,11 +130,19 @@ export default function AISummary({ sums, viewKey, rangeKind, rangeSuffix = '' }
           {st.s === 'loading' && <div className="progress" role="progressbar" aria-valuenow={Math.round(st.progress * 100)} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${st.progress * 100}%` }} /></div>}
           {st.s === 'loading' && <p className="note">{t('loadingNote', lang)}</p>}
           {busy && live && <p className="ai-text" aria-live="polite">{live}<span className="caret" /></p>}
-          {!busy && res && <>{res.list ? listBox(res.list) : <p className="ai-text">{res.text}</p>}{chip(res.source, res.model)}{res.note && <p className="note">{res.note}</p>}{factsBox(res.facts)}</>}
+          {!busy && res && <>{res.list ? listBox(res.list) : <Prose text={res.text} />}{chip(res.source, res.model)}{res.note && <p className="note">{res.note}</p>}{factsBox(res.facts)}</>}
           {!busy && !res && <p className="muted small">{t(st.s === 'unsupported' || st.s === 'error' ? 'freeHintFacts' : 'freeHint', lang)}</p>}
         </div>
       )}
       <p className="note">{t('aiNote', lang)}</p>
     </section>
   )
+}
+
+/** AI text in paragraphs; a leading label such as "Fakta:" or "2025:" is set in bold. */
+function Prose({ text }: { text: string }) {
+  return <div className="ai-text">{text.split(/\n\s*\n|\n/).filter(x => x.trim()).map((para, i) => {
+    const m = para.match(/^\s*\**(Fakta|Penjelasan|Kelanjutan|Facts|Explanation|What came next|(?:Tahun |Year )?(?:19|20)\d\d)\**\s*:\s*/)
+    return <p key={i}>{m ? <><strong>{m[1]}:</strong> {para.slice(m[0].length)}</> : para}</p>
+  })}</div>
 }

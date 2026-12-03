@@ -123,6 +123,10 @@ button, select, input { font: inherit; color: inherit; }
 
 /* ---------- AI summary ---------- */
 .ai-text { font-size: 15px; line-height: 1.65; max-width: 78ch; margin: 6px 0 10px; }
+.ai-text p { margin: 0 0 10px; }
+.ai-text p:last-child { margin-bottom: 0; }
+p.ai-text { white-space: pre-line; }
+.ai-text strong { font-weight: 600; }
 .facts { margin-top: 8px; font-size: 12.5px; }
 .facts summary { cursor: pointer; color: var(--mu); }
 .facts ul { margin: 8px 0 0; padding-left: 18px; max-height: 240px; overflow: auto; }

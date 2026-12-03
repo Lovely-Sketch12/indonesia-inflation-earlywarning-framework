@@ -17,6 +17,7 @@ let candidates: string[] = []
 const listeners = new Set<(s: Status) => void>()
 let status: Status = { s: 'checking' }
 const set = (s: Status) => { status = s; listeners.forEach(f => f(s)) }
+export const lastError = () => (status.s === 'error' ? status.why : '')
 export const subscribe = (f: (s: Status) => void) => { listeners.add(f); f(status); return () => { listeners.delete(f) } }
 
 /** Check WebGPU support without downloading anything. */

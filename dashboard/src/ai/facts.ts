@@ -31,7 +31,12 @@ const monthEnd = (m: string) => { const [y, mm] = m.split('-').map(Number); retu
 export interface Ctx {
   meta: Meta; fc: Forecast[]; infl: Inflation[]; dm: DriverMonth[]; rules: Rules; br: NonNullable<Summaries['browser']>
   spk: Spike[]; dg: Map<string, Digest>; mday: MacroD[]; mmon: MacroM[]
+  news: Map<string, { en: string; id: string }>                 // first sentence of each month's LLM news summary (Step 14 stage 1)
 }
+const clean = (t: string) => t.replace(/["\s]+/g, ' ').trim()
+const firstSentence = (t: string) => { const x = clean(t).split(/(?<=[.!?])\s+/)[0]; return x.length <= 220 ? x.replace(/\.+$/, '') : x.slice(0, 217).replace(/\s+\S*$/, '') + '...' }
+const nextM = (iso: string) => { const [y, m] = iso.slice(0, 7).split('-').map(Number); return m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}` }
+const move = (a: number, b: number) => (b - a > 0.005 ? 'rose' : b - a < -0.005 ? 'fell' : 'unchanged')
 let ctxP: Promise<Ctx> | null = null
 export function context(): Promise<Ctx> {
   ctxP ??= Promise.all([
@@ -40,7 +45,9 @@ export function context(): Promise<Ctx> {
     load<{ daily: MacroD[]; monthly: MacroM[] }>('macro.json'),
   ]).then(([meta, fc, infl, dm, rules, sums, spk, dg, mac]) => {
     if (!sums.browser) throw new Error('summaries.json has no browser block')
-    return { meta, fc, infl, dm, rules, br: sums.browser, spk, dg: new Map(dg.map(d => [d.m, d])), mday: mac.daily, mmon: mac.monthly }
+    const news = new Map<string, { en: string; id: string }>()
+    for (const [k, v] of Object.entries(sums.summaries)) if (k.startsWith('news|') && v.source === 'llm') news.set(k.slice(5), { en: firstSentence(v.en), id: firstSentence(v.id) })
+    return { meta, fc, infl, dm, rules, br: sums.browser, spk, dg: new Map(dg.map(d => [d.m, d])), mday: mac.daily, mmon: mac.monthly, news }
   })
   return ctxP
 }
@@ -87,24 +94,40 @@ export function rangeFacts(c: Ctx, kind: RangeKind, s: string, e: string, h: 1 |
       sp = per(sp, (b, x) => b.mtm! > x.mtm!); dp = per(dp, (b, x) => b.mtm! < x.mtm!)
     }
     const nb = [...sp, ...dp].sort((a, b) => a.month.localeCompare(b.month))
-    const used: string[] = []
+    const upDown = (m: string): [DriverMonth | undefined, string | null] => {
+      const d = dm.find(x => x.target === 'm1' && ym(x.target_month) === ym(m))
+      if (!d) return [undefined, null]
+      const up = Object.keys(CAT).filter(k => dmv(d, k) >= MAT), dn = Object.keys(CAT).filter(k => dmv(d, k) <= -MAT)
+      const u = up.sort((a, b) => dmv(d, b) - dmv(d, a) || b.localeCompare(a))[0], w = dn.sort((a, b) => dmv(d, a) - dmv(d, b) || a.localeCompare(b))[0]
+      return [d, (u ? `upward ${CAT[u]} ${f2(dmv(d, u))} pp` : 'no material upward') + ', ' + (w ? `downward ${CAT[w]} ${f2(dmv(d, w))} pp` : 'no material downward')]
+    }
+    const used = new Map<string, string[]>()
     for (const r of nb) {
       const m = r.month
       const parts = [`${mo(m)}: actual ${f2(r.mtm)}% (${r.kind}, level ${r.level})`]
-      const d = dm.find(x => x.target === 'm1' && ym(x.target_month) === ym(m))
+      const [d, ud] = upDown(m)
       if (d) {
-        const up = Object.keys(CAT).filter(k => dmv(d, k) >= MAT), dn = Object.keys(CAT).filter(k => dmv(d, k) <= -MAT)
-        const u = up.sort((a, b) => dmv(d, b) - dmv(d, a) || b.localeCompare(a))[0], w = dn.sort((a, b) => dmv(d, a) - dmv(d, b) || a.localeCompare(b))[0]
-        parts.push((d.period === 'training' ? 'drivers in-sample: ' : 'drivers: ') + (u ? `upward ${CAT[u]} ${f2(dmv(d, u))} pp` : 'no material upward') + ', ' + (w ? `downward ${CAT[w]} ${f2(dmv(d, w))} pp` : 'no material downward'))
+        parts.push((d.period === 'training' ? 'drivers in-sample: ' : 'drivers: ') + ud)
+        const v = d.base + Object.keys(CAT).reduce((a, k) => a + dmv(d, k), 0)
+        parts.push(`model value ${f2(v)}% (outside the model ${f2(r.mtm! - v)} pp)`)
       }
-      const g = c.dg.get(ym(m))
-      if (g) parts.push(`news: topic ${g.topics.length ? TL(g.topics[0].k) : 'n/a'}; words ${g.terms.slice(0, 3).map(t => t.k).join(', ')}`)
+      const ns = c.news.get(ym(m)), g = c.dg.get(ym(m))
+      if (ns) parts.push(`news: ${ns.en}`)
+      else if (g) parts.push(`news: topic ${g.topics.length ? TL(g.topics[0].k) : 'n/a'}, words ${g.terms.slice(0, 3).map(t => t.k).join(', ')}`)
       const z = fc.find(f => f.model_key === 'locked' && f.target === 'm1' && f.fixed_origin && ym(f.target_month) === ym(m))
       if (z) parts.push(`first forecast ${f2(z.pred)}%, warning ${z.warning}`)
-      if (d?.rule) { parts.push(`rule ${d.rule}` + (d.rule_type === 'retrospective' ? ' (retrospective)' : '')); used.push(d.rule) }
+      if (d?.rule) { parts.push(`rule ${d.rule}` + (d.rule_type === 'retrospective' ? ' (retrospective)' : '')); used.set(d.rule, [...(used.get(d.rule) ?? []), mo(m)]) }
+      const n = nextM(m)
+      if (released(n)) {
+        const b = rel.get(n)!.mtm!, [, ud2] = upDown(n)
+        parts.push(`next ${mo(n)}: ${f2(b)}% (${move(r.mtm!, b)}, change ${sgn(b - r.mtm!, 2)} pp)` + (ud2 ? `, ${ud2}` : ''))
+      }
       lines.push('notable ' + parts.join('; '))
     }
-    for (const [rid, n] of counts(used).slice(0, 4)) lines.push(`rule ${rid} (notable months: ${n}) (EN): ${ruleText(rules, rid, 'en')}`, `rule ${rid} (notable months: ${n}) (ID): ${ruleText(rules, rid, 'id')}`)
+    for (const [rid, ms] of [...used.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 5)) {
+      const at = ms.slice(0, 6).join(', ') + (ms.length > 6 ? ' and others' : '')
+      lines.push(`rule ${rid} in ${at} (EN): ${ruleText(rules, rid, 'en')}`, `rule ${rid} in ${at} (ID): ${ruleText(rules, rid, 'id')}`)
+    }
     for (const hh of [1, 3]) {
       const k = locked(hh).filter(f => isNum(f.actual) && released(f.target_month))
       if (k.length) {
