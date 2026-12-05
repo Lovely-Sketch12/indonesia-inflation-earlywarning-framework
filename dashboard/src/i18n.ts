@@ -48,6 +48,7 @@ const T = {
   modeRange: { id: 'Rentang', en: 'Range' },
   sourceLlm: { id: 'Ditulis AI dari fakta di bawah', en: 'Written by AI from the facts below' },
   sourceTemplate: { id: 'Ringkasan fakta (tanpa AI)', en: 'Fact summary (no AI)' },
+  sourceNarrative: { id: 'Narasi disusun dari data; ringkasan berita oleh AI', en: 'Narrative built from the data; news summary by AI' },
   fbColab: { id: 'Teks AI untuk tampilan ini tidak lolos pemeriksaan angka, jadi ditampilkan ringkasan fakta.', en: 'The AI text for this view failed the number check, so the fact summary is shown.' },
   freeHintFacts: { id: 'Pilih bulan awal dan akhir, lalu tekan "Buat ringkasan fakta".', en: 'Choose the first and last month, then press "Write fact summary".' },
   factsUsed: { id: 'Fakta yang dipakai AI', en: 'Facts used by the AI' },

@@ -24,7 +24,7 @@ export interface Rules {
   version: string; materiality_pp: number; references: string[]
   intensity: Record<string, RuleLayer>; areas: Record<string, RuleLayer>; topics: Record<string, RuleLayer>
 }
-export interface Summary { id: string; en: string; source: 'llm' | 'template'; facts: string[] }
+export interface Summary { id: string; en: string; source: 'llm' | 'template' | 'narrative'; facts: string[] }
 export interface Summaries {
   model: string; generated: string; as_of: string
   range_presets: { id: string; start: string; end: string; label_id: string; label_en: string }[]

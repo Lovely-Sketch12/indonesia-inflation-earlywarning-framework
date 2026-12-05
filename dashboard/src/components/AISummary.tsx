@@ -81,10 +81,10 @@ export default function AISummary({ sums, viewKey, rangeKind, rangeSuffix = '' }
   }
   const reset = () => { results.clear(); abort.current?.abort(); setLive(''); setBusy(false); setMode('monthly'); setPreset(sums.range_presets[0]?.id ?? '') }
 
-  const chip = (src: 'llm' | 'template' | 'browser', model?: string) => (
-    <div className="chip" title={src === 'llm' ? sums.model : model}>
-      {src === 'template' ? <FileText size={13} aria-hidden="true" /> : src === 'browser' ? <Cpu size={13} aria-hidden="true" /> : <Sparkles size={13} aria-hidden="true" />}
-      {src === 'llm' ? t('sourceLlm', lang) : src === 'browser' ? `${t('sourceBrowser', lang)} (${model})` : t('sourceTemplate', lang)}
+  const chip = (src: 'llm' | 'template' | 'browser' | 'narrative', model?: string) => (
+    <div className="chip" title={src === 'llm' || src === 'narrative' ? sums.model : model}>
+      {src === 'template' || src === 'narrative' ? <FileText size={13} aria-hidden="true" /> : src === 'browser' ? <Cpu size={13} aria-hidden="true" /> : <Sparkles size={13} aria-hidden="true" />}
+      {src === 'llm' ? t('sourceLlm', lang) : src === 'narrative' ? t('sourceNarrative', lang) : src === 'browser' ? `${t('sourceBrowser', lang)} (${model})` : t('sourceTemplate', lang)}
     </div>
   )
   const listBox = (l: string[]) => <ul className="factlist">{l.map((x, i) => <li key={i}>{x}</li>)}</ul>
