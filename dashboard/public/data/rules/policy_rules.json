@@ -1,5 +1,5 @@
 {
-  "version": "1.0 (30/11/2026)",
+  "version": "1.1 (11/12/2026)",
   "how": {
     "id": "Rekomendasi = intensitas (tingkat risiko) + aksi per area (driver dominan) + rincian topik (jika driver = berita). Driver dominan = kategori dengan kontribusi positif terbesar, minimal 0.02 pp.",
     "en": "Recommendation = intensity (risk level) + action by area (dominant driver) + topic detail (if the driver is news). Dominant driver = category with the largest positive contribution, at least 0.02 pp."
@@ -32,8 +32,8 @@
       "text_id": "Jaga ekspektasi inflasi melalui komunikasi kebijakan; pantau inflasi inti.",
       "text_en": "Anchor inflation expectations through policy communication; monitor core inflation.",
       "refs": [
-        "Bernanke (2007)",
-        "Blinder et al. (2008)"
+        "Coibion, Gorodnichenko & Weber (2022)",
+        "Blinder et al. (2024)"
       ]
     },
     "seasonal": {
@@ -54,7 +54,7 @@
       "text_id": "Pantau rambatan kurs ke harga barang impor; koordinasi stabilisasi pasar valas.",
       "text_en": "Monitor exchange-rate pass-through to import prices; coordinate FX-market stabilisation.",
       "refs": [
-        "Campa & Goldberg (2005)"
+        "Ha, Stocker & Yilmazkuday (2020)"
       ]
     },
     "monetary": {
@@ -64,7 +64,7 @@
       "text_id": "Pantau likuiditas dan pertumbuhan uang beredar.",
       "text_en": "Monitor liquidity and money-supply growth.",
       "refs": [
-        "McCandless & Weber (1995)"
+        "Hermawan et al. (2024)"
       ]
     },
     "oil": {
@@ -74,7 +74,7 @@
       "text_id": "Pantau harga energi global dan dampaknya ke BBM nonsubsidi dan transportasi.",
       "text_en": "Monitor global energy prices and their effect on non-subsidised fuel and transport.",
       "refs": [
-        "Kilian (2008)"
+        "Känzig (2021)"
       ]
     },
     "news": {
@@ -84,7 +84,7 @@
       "text_id": "Perkuat komunikasi publik.",
       "text_en": "Strengthen public communication.",
       "refs": [
-        "Blinder et al. (2008)"
+        "Blinder et al. (2024)"
       ]
     },
     "none": {
@@ -116,7 +116,7 @@
       "text_id": "Antisipasi rambatan harga energi.",
       "text_en": "Anticipate energy-price pass-through.",
       "refs": [
-        "Kilian (2008)"
+        "Känzig (2021)"
       ]
     },
     "monetary": {
@@ -126,7 +126,7 @@
       "text_id": "Jaga konsistensi komunikasi arah kebijakan moneter.",
       "text_en": "Keep monetary-policy communication consistent.",
       "refs": [
-        "Blinder et al. (2008)"
+        "Blinder et al. (2024)"
       ]
     },
     "inflation_prices": {
@@ -136,7 +136,7 @@
       "text_id": "Beri klarifikasi ke publik untuk meredam ekspektasi.",
       "text_en": "Clarify to the public to dampen expectations.",
       "refs": [
-        "Bernanke (2007)"
+        "Coibion, Gorodnichenko & Weber (2022)"
       ]
     },
     "weather": {
@@ -162,14 +162,14 @@
   },
   "references": [
     "Bank Indonesia (2021). Pemerintah dan Bank Indonesia sepakati lima langkah strategis menjaga inflasi 2021 (Siaran Pers No. 23/38/DKOM, 12 Februari 2021) — strategi 4K: keterjangkauan harga, ketersediaan pasokan, kelancaran distribusi, komunikasi efektif.",
-    "Bernanke, B. S. (2007). Inflation expectations and inflation forecasting. Speech at the NBER Summer Institute, Cambridge, MA, 10 July 2007.",
-    "Blinder, A. S., Ehrmann, M., Fratzscher, M., De Haan, J., & Jansen, D.-J. (2008). Central bank communication and monetary policy: A survey of theory and evidence. Journal of Economic Literature, 46(4), 910–945.",
+    "Blinder, A. S., Ehrmann, M., de Haan, J., & Jansen, D.-J. (2024). Central bank communication with the general public: Promise or false hope? Journal of Economic Literature, 62(2), 425–457. https://doi.org/10.1257/jel.20231683",
     "BPS (2025). Berita Resmi Statistik: perkembangan indeks harga konsumen Januari 2025 (diskon tarif listrik sebagai penyumbang utama deflasi).",
     "Caldara, D., & Iacoviello, M. (2022). Measuring geopolitical risk. American Economic Review, 112(4), 1194–1225.",
-    "Campa, J. M., & Goldberg, L. S. (2005). Exchange rate pass-through into import prices. Review of Economics and Statistics, 87(4), 679–690.",
-    "Kilian, L. (2008). The economic effects of energy price shocks. Journal of Economic Literature, 46(4), 871–909.",
-    "Kotz, M., Kuik, F., Lis, E., & Nickel, C. (2024). Global warming and heat extremes to enhance inflationary pressures. Communications Earth & Environment, 5, 116.",
-    "McCandless, G. T., & Weber, W. E. (1995). Some monetary facts. Federal Reserve Bank of Minneapolis Quarterly Review, 19(3), 2–11.",
+    "Coibion, O., Gorodnichenko, Y., & Weber, M. (2022). Monetary policy communications and their effects on household inflation expectations. Journal of Political Economy, 130(6), 1537–1584. https://doi.org/10.1086/718982",
+    "Ha, J., Stocker, M. M., & Yilmazkuday, H. (2020). Inflation and exchange rate pass-through. Journal of International Money and Finance, 105, 102187. https://doi.org/10.1016/j.jimonfin.2020.102187",
+    "Hermawan, D., Lie, D., Sasongko, A., & Yusan, R. I. (2024). Money velocity, digital currency and inflation dynamics in Indonesia. Bulletin of Indonesian Economic Studies, 60(3), 305–345.",
+    "Känzig, D. R. (2021). The macroeconomic effects of oil supply news: Evidence from OPEC announcements. American Economic Review, 111(4), 1092–1125. https://doi.org/10.1257/aer.20190964",
+    "Kotz, M., Kuik, F., Lis, E., & Nickel, C. (2024). Global warming and heat extremes to enhance inflationary pressures. Communications Earth & Environment, 5, 116. https://doi.org/10.1038/s43247-023-01173-x",
     "Saleh, S., Wardani, D. T. K., & Ivantri, M. A. (2019). Ramadhan, Eid ul Fitr, and inflation: Lesson from Indonesian subnational data. Jurnal Ekonomi & Studi Pembangunan, 20(2). https://doi.org/10.18196/jesp.20.2.5020"
   ]
 }

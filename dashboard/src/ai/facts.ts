@@ -77,7 +77,7 @@ export function rangeFacts(c: Ctx, kind: RangeKind, s: string, e: string, h: 1 |
   const dmv = (d: DriverMonth, k: string) => (d as unknown as Record<string, number>)[k]
 
   if (kind === 'overview') {
-    const lines = [...head, `spike threshold: above ${sgn(P.p90, 2)}% MtM (P90 of ${P.window}); dip threshold: below ${sgn(P.p10, 2)}% MtM (P10)`]
+    const lines = [...head, `spike threshold: at or above ${sgn(P.p90, 2)}% MtM (P90 of ${P.window}); dip threshold: below ${sgn(P.p10, 2)}% MtM (P10)`]
     const iv = infl.filter(r => inR(r.month) && isNum(r.mtm) && !!r.release && r.release <= AS_OF)
     if (!iv.length) return [...lines, 'no released inflation in this range']
     const years = [...new Set(iv.map(r => r.month.slice(0, 4)))].sort()
@@ -86,7 +86,7 @@ export function rangeFacts(c: Ctx, kind: RangeKind, s: string, e: string, h: 1 |
       const mx = g.reduce((a, b) => (b.mtm! > a.mtm! ? b : a)), mn = g.reduce((a, b) => (b.mtm! < a.mtm! ? b : a))
       lines.push(`year ${y}: mean ${sgn(mean(g.map(r => r.mtm!)), 2)}% MtM over ${g.length} months; highest ${mo(mx.month)} ${f2(mx.mtm)}%; lowest ${mo(mn.month)} ${f2(mn.mtm)}%`)
     }
-    let sp = iv.filter(r => r.mtm! > P.p90).map(r => ({ ...r, kind: 'spike' }))
+    let sp = iv.filter(r => r.mtm! >= P.p90 - 1e-9).map(r => ({ ...r, kind: 'spike' }))   // spike: at or above P90, as in Step 11b
     let dp = iv.filter(r => r.mtm! < P.p10).map(r => ({ ...r, kind: 'dip' }))
     if (iv.length > 24) {
       const per = <T extends Inflation>(a: T[], better: (x: T, y: T) => boolean) =>
