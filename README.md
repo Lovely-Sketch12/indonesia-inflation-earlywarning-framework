@@ -13,7 +13,9 @@ explains each forecast by its drivers, links it to **rule-based monitoring actio
 summaries**. Everything is shown in a bilingual (Indonesian / English) dashboard.
 
 - **Dashboard:** https://lovely-sketch12.github.io/indonesia-inflation-earlywarning-framework/
-- **Archived version (Zenodo):** DOI added at release
+- **Archived version (Zenodo):** v1.0.0, https://doi.org/10.5281/zenodo.25184200 (version used in the paper); all versions: https://doi.org/10.5281/zenodo.25184199
+
+[![DOI](https://zenodo.org/badge/github/1477557886.svg)](https://doi.org/10.5281/zenodo.25184199)
 
 ## Main results (test period from October 2022)
 
@@ -89,7 +91,7 @@ npm run build      # production build in dashboard/dist
 Please cite the paper once published. Until then, cite this repository (see also `CITATION.cff`):
 
 Pratama, F. I., Negara, I. G. P. K., & Budiono. (2026). *Early warning framework for Indonesian inflation* (Version
-1.0.0) [Code, data and dashboard]. GitHub. https://github.com/Lovely-Sketch12/indonesia-inflation-earlywarning-framework
+1.0.0) [Code, data and dashboard]. Zenodo. https://doi.org/10.5281/zenodo.25184200
 
 ## Contributing
 
