@@ -1,0 +1,76 @@
+column,frequency,availability,first_day,last_day,missing_days,median_age_days,max_age_days,used_before_release,filled_forward_days
+date,daily,-,2015-02-19,2026-11-21,0,,,,
+period,daily,-,2015-02-19,2026-11-21,0,,,,
+news_warmup,daily,-,2015-02-19,2026-11-21,0,,,,
+target_month_m1,monthly,-,2015-02-19,2026-11-21,0,,,,
+target_m1,monthly,not known at the origin day (target),2015-02-19,2026-11-01,20,,,,
+target_month_m3,monthly,-,2015-02-19,2026-11-21,0,,,,
+target_m3,monthly,not known at the origin day (target),2015-02-19,2026-08-31,82,,,,
+infl_last_month,monthly,BPS release day (missing dates: longest observed lag),2015-02-19,2026-11-21,0,,,,
+infl_last,monthly,BPS release day (missing dates: longest observed lag),2015-02-19,2026-11-21,0,15.0,38.0,0.0,
+bi_rate,monthly,RDG decision date,2015-02-19,2026-11-21,0,15.0,42.0,0.0,
+m2,monthly,BI publication date,2015-03-05,2026-11-21,14,15.0,34.0,0.0,
+brent_usd,daily (trading days),trade date + 1 day,2015-02-19,2026-11-21,0,0.0,9.0,0.0,
+inflation_target,yearly,known in advance (PMK),2015-02-19,2026-11-21,0,,,,
+is_holiday,daily,known in advance (SKB),2015-02-19,2026-11-21,0,,,,
+days_to_eid,daily,known in advance (SKB),2015-02-19,2026-11-21,0,,,,
+global_n_articles_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+global_n_articles_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+global_neg_smooth_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+global_neg_smooth_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+global_sent_mean_z_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+global_sent_mean_z_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+global_sent_smooth_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+global_sent_smooth_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+global_share_energy_oil,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+global_share_food,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+global_share_geopolitics,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+global_share_inflation_prices,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+global_share_monetary,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+global_share_negative_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+global_share_negative_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+global_share_relevant,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+global_share_seasonal,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+global_share_weather,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+global_tone_mean_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+global_tone_mean_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+id_related_n_articles_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+id_related_n_articles_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+id_related_neg_smooth_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+id_related_neg_smooth_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+id_related_sent_mean_z_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,464.0
+id_related_sent_mean_z_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,1548.0
+id_related_sent_smooth_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+id_related_sent_smooth_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+id_related_share_energy_oil,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+id_related_share_food,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+id_related_share_geopolitics,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+id_related_share_inflation_prices,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+id_related_share_monetary,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+id_related_share_negative_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,464.0
+id_related_share_negative_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,1548.0
+id_related_share_relevant,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,460.0
+id_related_share_seasonal,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+id_related_share_weather,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,18.0
+id_related_tone_mean_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,464.0
+id_related_tone_mean_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,1548.0
+national_n_articles_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+national_n_articles_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+national_neg_smooth_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+national_neg_smooth_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+national_sent_mean_z_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,21.0
+national_sent_mean_z_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,71.0
+national_sent_smooth_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+national_sent_smooth_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,0.0,0.0,0.0
+national_share_energy_oil,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,19.0
+national_share_food,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,19.0
+national_share_geopolitics,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,19.0
+national_share_inflation_prices,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,19.0
+national_share_monetary,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,19.0
+national_share_negative_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,21.0
+national_share_negative_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,71.0
+national_share_relevant,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,21.0
+national_share_seasonal,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,19.0
+national_share_weather,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,19.0
+national_tone_mean_kw,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,21.0
+national_tone_mean_rel,daily,news day d + 1,2015-02-20,2026-11-21,1,0.0,17.0,0.0,71.0

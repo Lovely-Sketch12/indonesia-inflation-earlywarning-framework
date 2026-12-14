@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Early warning framework for Indonesian inflation"
+version: 1.0.0
+type: software
+authors:
+  - family-names: Pratama
+    given-names: Faldi Ilsyah
+    orcid: "https://orcid.org/0009-0003-8965-8959"
+    affiliation: "Bina Nusantara University; Universitas Padjadjaran"
+  - family-names: Negara
+    given-names: I Gede Putra Kusuma
+    affiliation: "Bina Nusantara University"
+  - name: Budiono
+    affiliation: "Universitas Padjadjaran"
+repository-code: "https://github.com/Lovely-Sketch12/indonesia-inflation-earlywarning-framework"
+url: "https://lovely-sketch12.github.io/indonesia-inflation-earlywarning-framework/"
+license: MIT
+keywords:
+  - inflation forecasting
+  - early warning system
+  - news sentiment
+  - probabilistic forecasting
+  - large language models
+  - Indonesia
+abstract: >-
+  Code, data and dashboard for an early warning framework for Indonesian
+  month-on-month inflation that connects point forecasts, probabilistic
+  warnings, rule-based monitoring actions and fact-grounded summaries.

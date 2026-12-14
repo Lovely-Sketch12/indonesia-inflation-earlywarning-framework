@@ -1,0 +1,103 @@
+column,role,block,group,set,horizon,description
+date,label,label,-,both,both,"date news: share of articles on topic date, value on the day"
+period,label,label,-,both,both,"period news: share of articles on topic period, value on the day"
+target_month_m1,label,label,-,both,m1,"target news: share of articles on topic target_month_m1, value on the day"
+target_month_m3,label,label,-,both,m3,"target news: share of articles on topic target_month_m3, value on the day"
+infl_last_month,label,label,-,both,both,"infl news: share of articles on topic infl_last_month, value on the day"
+target_m1,target,target,-,both,m1,"target news: share of articles on topic target_m1, value on the day"
+target_m3,target,target,-,both,m3,"target news: share of articles on topic target_m3, value on the day"
+infl_last,model,inflation lag,-,both,both,latest released MtM inflation
+infl_lag12_m1,model,inflation lag,-,both,m1,MtM inflation of target month m1 one year earlier
+infl_lag12_m3,model,inflation lag,-,both,m3,MtM inflation of target month m3 one year earlier
+usd_idr_chg30d,model,macro / market,-,both,both,"USD/IDR log change over 30 days, %"
+usd_idr_chg90d,model,macro / market,-,both,both,"USD/IDR log change over 90 days, %"
+brent_chg30d,model,macro / market,-,both,both,"Brent log change over 30 days, %"
+brent_chg90d,model,macro / market,-,both,both,"Brent log change over 90 days, %"
+m2_chg_mom,model,macro / market,-,both,both,"M2 growth of the latest released month vs the month before, log %"
+bi_rate,model,macro / market,-,both,both,"BI Rate level, %"
+bi_rate_chg90d,model,macro / market,-,both,both,"BI Rate change over 90 days, pp"
+days_to_eid,model,calendar,-,both,both,days to the next Idulfitri (day 1)
+eid_in_target_m1,model,calendar,-,both,m1,1 if Idulfitri falls in target month m1
+eid_after_target_m1,model,calendar,-,both,m1,1 if Idulfitri falls in the month after (Ramadan) target month m1
+december_target_m1,model,calendar,-,both,m1,1 if December is target month m1
+eid_in_target_m3,model,calendar,-,both,m3,1 if Idulfitri falls in target month m3
+eid_after_target_m3,model,calendar,-,both,m3,1 if Idulfitri falls in the month after (Ramadan) target month m3
+december_target_m3,model,calendar,-,both,m3,1 if December is target month m3
+global_share_relevant_30d,model,news,global,both,both,"global news: share of relevant articles, 30-day mean"
+global_share_relevant_90d,model,news,global,both,both,"global news: share of relevant articles, 90-day mean"
+global_share_energy_oil_30d,model,news,global,both,both,"global news: share of articles on topic energy_oil, 30-day mean"
+global_share_energy_oil_90d,model,news,global,both,both,"global news: share of articles on topic energy_oil, 90-day mean"
+global_share_food_30d,model,news,global,both,both,"global news: share of articles on topic food, 30-day mean"
+global_share_food_90d,model,news,global,both,both,"global news: share of articles on topic food, 90-day mean"
+global_share_monetary_30d,model,news,global,both,both,"global news: share of articles on topic monetary, 30-day mean"
+global_share_monetary_90d,model,news,global,both,both,"global news: share of articles on topic monetary, 90-day mean"
+global_share_inflation_prices_30d,model,news,global,both,both,"global news: share of articles on topic inflation_prices, 30-day mean"
+global_share_inflation_prices_90d,model,news,global,both,both,"global news: share of articles on topic inflation_prices, 90-day mean"
+global_share_geopolitics_30d,model,news,global,both,both,"global news: share of articles on topic geopolitics, 30-day mean"
+global_share_geopolitics_90d,model,news,global,both,both,"global news: share of articles on topic geopolitics, 90-day mean"
+global_share_weather_30d,model,news,global,both,both,"global news: share of articles on topic weather, 30-day mean"
+global_share_weather_90d,model,news,global,both,both,"global news: share of articles on topic weather, 90-day mean"
+global_n_articles_rel_30d,model,news,global,rel,both,"global news: log(1 + articles), 30-day mean"
+global_n_articles_rel_90d,model,news,global,rel,both,"global news: log(1 + articles), 90-day mean"
+global_n_articles_kw_30d,model,news,global,kw,both,"global news: log(1 + articles), 30-day mean"
+global_n_articles_kw_90d,model,news,global,kw,both,"global news: log(1 + articles), 90-day mean"
+global_sent_smooth_rel,model,news,global,rel,both,"global news: sentiment index (trailing average, 5% daily decay), value on the day"
+global_sent_smooth_rel_90d,model,news,global,rel,both,"global news: sentiment index (trailing average, 5% daily decay), 90-day mean"
+global_sent_smooth_kw,model,news,global,kw,both,"global news: sentiment index (trailing average, 5% daily decay), value on the day"
+global_sent_smooth_kw_90d,model,news,global,kw,both,"global news: sentiment index (trailing average, 5% daily decay), 90-day mean"
+national_share_relevant_30d,model,news,national,both,both,"national news: share of relevant articles, 30-day mean"
+national_share_relevant_90d,model,news,national,both,both,"national news: share of relevant articles, 90-day mean"
+national_share_energy_oil_30d,model,news,national,both,both,"national news: share of articles on topic energy_oil, 30-day mean"
+national_share_energy_oil_90d,model,news,national,both,both,"national news: share of articles on topic energy_oil, 90-day mean"
+national_share_food_30d,model,news,national,both,both,"national news: share of articles on topic food, 30-day mean"
+national_share_food_90d,model,news,national,both,both,"national news: share of articles on topic food, 90-day mean"
+national_share_monetary_30d,model,news,national,both,both,"national news: share of articles on topic monetary, 30-day mean"
+national_share_monetary_90d,model,news,national,both,both,"national news: share of articles on topic monetary, 90-day mean"
+national_share_inflation_prices_30d,model,news,national,both,both,"national news: share of articles on topic inflation_prices, 30-day mean"
+national_share_inflation_prices_90d,model,news,national,both,both,"national news: share of articles on topic inflation_prices, 90-day mean"
+national_share_geopolitics_30d,model,news,national,both,both,"national news: share of articles on topic geopolitics, 30-day mean"
+national_share_geopolitics_90d,model,news,national,both,both,"national news: share of articles on topic geopolitics, 90-day mean"
+national_share_weather_30d,model,news,national,both,both,"national news: share of articles on topic weather, 30-day mean"
+national_share_weather_90d,model,news,national,both,both,"national news: share of articles on topic weather, 90-day mean"
+national_n_articles_rel_30d,model,news,national,rel,both,"national news: log(1 + articles), 30-day mean"
+national_n_articles_rel_90d,model,news,national,rel,both,"national news: log(1 + articles), 90-day mean"
+national_n_articles_kw_30d,model,news,national,kw,both,"national news: log(1 + articles), 30-day mean"
+national_n_articles_kw_90d,model,news,national,kw,both,"national news: log(1 + articles), 90-day mean"
+national_sent_smooth_rel,model,news,national,rel,both,"national news: sentiment index (trailing average, 5% daily decay), value on the day"
+national_sent_smooth_rel_90d,model,news,national,rel,both,"national news: sentiment index (trailing average, 5% daily decay), 90-day mean"
+national_sent_smooth_kw,model,news,national,kw,both,"national news: sentiment index (trailing average, 5% daily decay), value on the day"
+national_sent_smooth_kw_90d,model,news,national,kw,both,"national news: sentiment index (trailing average, 5% daily decay), 90-day mean"
+id_related_share_relevant_30d,model,news,id_related,both,both,"id_related news: share of relevant articles, 30-day mean"
+id_related_share_relevant_90d,model,news,id_related,both,both,"id_related news: share of relevant articles, 90-day mean"
+id_related_share_energy_oil_30d,model,news,id_related,both,both,"id_related news: share of articles on topic energy_oil, 30-day mean"
+id_related_share_energy_oil_90d,model,news,id_related,both,both,"id_related news: share of articles on topic energy_oil, 90-day mean"
+id_related_share_food_30d,model,news,id_related,both,both,"id_related news: share of articles on topic food, 30-day mean"
+id_related_share_food_90d,model,news,id_related,both,both,"id_related news: share of articles on topic food, 90-day mean"
+id_related_share_monetary_30d,model,news,id_related,both,both,"id_related news: share of articles on topic monetary, 30-day mean"
+id_related_share_monetary_90d,model,news,id_related,both,both,"id_related news: share of articles on topic monetary, 90-day mean"
+id_related_share_inflation_prices_30d,model,news,id_related,both,both,"id_related news: share of articles on topic inflation_prices, 30-day mean"
+id_related_share_inflation_prices_90d,model,news,id_related,both,both,"id_related news: share of articles on topic inflation_prices, 90-day mean"
+id_related_share_geopolitics_30d,model,news,id_related,both,both,"id_related news: share of articles on topic geopolitics, 30-day mean"
+id_related_share_geopolitics_90d,model,news,id_related,both,both,"id_related news: share of articles on topic geopolitics, 90-day mean"
+id_related_share_weather_30d,model,news,id_related,both,both,"id_related news: share of articles on topic weather, 30-day mean"
+id_related_share_weather_90d,model,news,id_related,both,both,"id_related news: share of articles on topic weather, 90-day mean"
+id_related_n_articles_rel_30d,model,news,id_related,rel,both,"id_related news: log(1 + articles), 30-day mean"
+id_related_n_articles_rel_90d,model,news,id_related,rel,both,"id_related news: log(1 + articles), 90-day mean"
+id_related_n_articles_kw_30d,model,news,id_related,kw,both,"id_related news: log(1 + articles), 30-day mean"
+id_related_n_articles_kw_90d,model,news,id_related,kw,both,"id_related news: log(1 + articles), 90-day mean"
+id_related_sent_smooth_rel,model,news,id_related,rel,both,"id_related news: sentiment index (trailing average, 5% daily decay), value on the day"
+id_related_sent_smooth_rel_90d,model,news,id_related,rel,both,"id_related news: sentiment index (trailing average, 5% daily decay), 90-day mean"
+id_related_sent_smooth_kw,model,news,id_related,kw,both,"id_related news: sentiment index (trailing average, 5% daily decay), value on the day"
+id_related_sent_smooth_kw_90d,model,news,id_related,kw,both,"id_related news: sentiment index (trailing average, 5% daily decay), 90-day mean"
+infl_hist_mean,benchmark,benchmark,-,both,both,mean of all released months (benchmark)
+show_brent_usd,display,macro / market,-,both,both,display only (original units): brent_usd
+show_m2,display,macro / market,-,both,both,display only (original units): m2
+show_global_n_articles_rel,display,news,global,rel,both,display only (original units): global_n_articles_rel
+show_global_n_articles_kw,display,news,global,kw,both,display only (original units): global_n_articles_kw
+show_national_n_articles_rel,display,news,national,rel,both,display only (original units): national_n_articles_rel
+show_national_n_articles_kw,display,news,national,kw,both,display only (original units): national_n_articles_kw
+show_id_related_n_articles_rel,display,news,id_related,rel,both,display only (original units): id_related_n_articles_rel
+show_id_related_n_articles_kw,display,news,id_related,kw,both,display only (original units): id_related_n_articles_kw
+show_global_share_relevant,display,news,global,both,both,display only (original units): global_share_relevant
+show_national_share_relevant,display,news,national,both,both,display only (original units): national_share_relevant
+show_id_related_share_relevant,display,news,id_related,both,both,display only (original units): id_related_share_relevant

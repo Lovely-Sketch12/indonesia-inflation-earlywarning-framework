@@ -1,0 +1,76 @@
+column,description,unit,source,frequency,availability
+date,"origin day t (forecast made at the end of the day, WIB)",date,-,daily,-
+period,train (before 01/10/2022) or test,label,-,daily,-
+news_warmup,1 before 01/04/2015: smoothed news index still settling (use decided in Step 9),0/1,-,daily,-
+target_month_m1,month of target H+1: first month whose inflation is not yet released on day t,month,-,monthly,-
+target_m1,MtM inflation of target_month_m1 (target),"percent, month-to-month","BPS 'Inflasi Bulanan (M-to-M)', row INDONESIA",monthly,not known at the origin day (target)
+target_month_m3,month of target H+3: two months after target_month_m1,month,-,monthly,-
+target_m3,MtM inflation of target_month_m3 (target),"percent, month-to-month","BPS 'Inflasi Bulanan (M-to-M)', row INDONESIA",monthly,not known at the origin day (target)
+infl_last_month,month of the latest released MtM inflation on day t,month,-,monthly,BPS release day (missing dates: longest observed lag)
+infl_last,latest released MtM inflation on day t,"percent, month-to-month","BPS 'Inflasi Bulanan (M-to-M)', row INDONESIA",monthly,BPS release day (missing dates: longest observed lag)
+bi_rate,latest BI policy rate decided by day t,percent per annum,"BPS table 'BI Rate' (Bank Indonesia); BI Rate to Jul 2016, BI 7-Day RR Rate from Aug 2016 (named BI-Rate from 21 Dec 2023)",monthly,RDG decision date
+m2,latest published money supply M2,billion rupiah,BPS table 'Money Supply'; 2026-09 from BI SEKI Table I.1,monthly,BI publication date
+brent_usd,latest Brent spot price available on day t,US dollar per barrel,FRED DCOILBRENTEU (EIA Europe Brent spot),daily (trading days),trade date + 1 day
+inflation_target,official CPI inflation target for the year of day t,"percent, CPI y-o-y end of year (band +/- 1)",PMK on inflation target; numbers and links in INPUT/raw/Inflation Target/inflation_target_pmk.csv,yearly,known in advance (PMK)
+is_holiday,1 if day t is a national holiday or cuti bersama,0/1,"python-holidays 0.108 (SKB 3 Menteri / Keppres), national holidays and cuti bersama 2015-2027; 2027 checked against SKB No. 1205/3/2 Tahun 2026",daily,known in advance (SKB)
+days_to_eid,days from t to the next Idulfitri (day 1),days,"python-holidays 0.108 (SKB 3 Menteri / Keppres), national holidays and cuti bersama 2015-2027; 2027 checked against SKB No. 1205/3/2 Tahun 2026",daily,known in advance (SKB)
+global_n_articles_kw,global news: number of articles in the set published on day d - 1; set kw = Step 3 keyword flag,count,GDELT (Steps 3-6),daily,news day d + 1
+global_n_articles_rel,global news: number of articles in the set published on day d - 1; set rel = Step 5c relevance rule,count,GDELT (Steps 3-6),daily,news day d + 1
+global_neg_smooth_kw,"global news: share negative: trailing weighted average, weights decay 5% per day; set kw = Step 3 keyword flag",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+global_neg_smooth_rel,"global news: share negative: trailing weighted average, weights decay 5% per day; set rel = Step 5c relevance rule",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+global_sent_mean_z_kw,global news: mean standardised sentiment of the set's articles on day d - 1 (last value carried forward); set kw = Step 3 keyword flag,z / index,GDELT (Steps 3-6),daily,news day d + 1
+global_sent_mean_z_rel,global news: mean standardised sentiment of the set's articles on day d - 1 (last value carried forward); set rel = Step 5c relevance rule,z / index,GDELT (Steps 3-6),daily,news day d + 1
+global_sent_smooth_kw,"global news: sentiment index: trailing weighted average of standardised scores, weights decay 5% per day; set kw = Step 3 keyword flag",z / index,GDELT (Steps 3-6),daily,news day d + 1
+global_sent_smooth_rel,"global news: sentiment index: trailing weighted average of standardised scores, weights decay 5% per day; set rel = Step 5c relevance rule",z / index,GDELT (Steps 3-6),daily,news day d + 1
+global_share_energy_oil,"global news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic energy_oil)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+global_share_food,"global news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic food)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+global_share_geopolitics,"global news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic geopolitics)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+global_share_inflation_prices,"global news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic inflation_prices)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+global_share_monetary,"global news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic monetary)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+global_share_negative_kw,global news: share of the set's articles labelled negative on day d - 1 (last value carried forward); set kw = Step 3 keyword flag,share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+global_share_negative_rel,global news: share of the set's articles labelled negative on day d - 1 (last value carried forward); set rel = Step 5c relevance rule,share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+global_share_relevant,global news: relevant articles / all scored articles of the group on day d - 1 (last value carried forward),share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+global_share_seasonal,"global news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic seasonal)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+global_share_weather,"global news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic weather)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+global_tone_mean_kw,global news: mean GDELT tone of the set's articles on day d - 1 (last value carried forward); set kw = Step 3 keyword flag,z / index,GDELT (Steps 3-6),daily,news day d + 1
+global_tone_mean_rel,global news: mean GDELT tone of the set's articles on day d - 1 (last value carried forward); set rel = Step 5c relevance rule,z / index,GDELT (Steps 3-6),daily,news day d + 1
+id_related_n_articles_kw,id_related news: number of articles in the set published on day d - 1; set kw = Step 3 keyword flag,count,GDELT (Steps 3-6),daily,news day d + 1
+id_related_n_articles_rel,id_related news: number of articles in the set published on day d - 1; set rel = Step 5c relevance rule,count,GDELT (Steps 3-6),daily,news day d + 1
+id_related_neg_smooth_kw,"id_related news: share negative: trailing weighted average, weights decay 5% per day; set kw = Step 3 keyword flag",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+id_related_neg_smooth_rel,"id_related news: share negative: trailing weighted average, weights decay 5% per day; set rel = Step 5c relevance rule",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+id_related_sent_mean_z_kw,id_related news: mean standardised sentiment of the set's articles on day d - 1 (last value carried forward); set kw = Step 3 keyword flag,z / index,GDELT (Steps 3-6),daily,news day d + 1
+id_related_sent_mean_z_rel,id_related news: mean standardised sentiment of the set's articles on day d - 1 (last value carried forward); set rel = Step 5c relevance rule,z / index,GDELT (Steps 3-6),daily,news day d + 1
+id_related_sent_smooth_kw,"id_related news: sentiment index: trailing weighted average of standardised scores, weights decay 5% per day; set kw = Step 3 keyword flag",z / index,GDELT (Steps 3-6),daily,news day d + 1
+id_related_sent_smooth_rel,"id_related news: sentiment index: trailing weighted average of standardised scores, weights decay 5% per day; set rel = Step 5c relevance rule",z / index,GDELT (Steps 3-6),daily,news day d + 1
+id_related_share_energy_oil,"id_related news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic energy_oil)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+id_related_share_food,"id_related news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic food)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+id_related_share_geopolitics,"id_related news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic geopolitics)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+id_related_share_inflation_prices,"id_related news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic inflation_prices)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+id_related_share_monetary,"id_related news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic monetary)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+id_related_share_negative_kw,id_related news: share of the set's articles labelled negative on day d - 1 (last value carried forward); set kw = Step 3 keyword flag,share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+id_related_share_negative_rel,id_related news: share of the set's articles labelled negative on day d - 1 (last value carried forward); set rel = Step 5c relevance rule,share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+id_related_share_relevant,id_related news: relevant articles / all scored articles of the group on day d - 1 (last value carried forward),share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+id_related_share_seasonal,"id_related news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic seasonal)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+id_related_share_weather,"id_related news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic weather)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+id_related_tone_mean_kw,id_related news: mean GDELT tone of the set's articles on day d - 1 (last value carried forward); set kw = Step 3 keyword flag,z / index,GDELT (Steps 3-6),daily,news day d + 1
+id_related_tone_mean_rel,id_related news: mean GDELT tone of the set's articles on day d - 1 (last value carried forward); set rel = Step 5c relevance rule,z / index,GDELT (Steps 3-6),daily,news day d + 1
+national_n_articles_kw,national news: number of articles in the set published on day d - 1; set kw = Step 3 keyword flag,count,GDELT (Steps 3-6),daily,news day d + 1
+national_n_articles_rel,national news: number of articles in the set published on day d - 1; set rel = Step 5c relevance rule,count,GDELT (Steps 3-6),daily,news day d + 1
+national_neg_smooth_kw,"national news: share negative: trailing weighted average, weights decay 5% per day; set kw = Step 3 keyword flag",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+national_neg_smooth_rel,"national news: share negative: trailing weighted average, weights decay 5% per day; set rel = Step 5c relevance rule",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+national_sent_mean_z_kw,national news: mean standardised sentiment of the set's articles on day d - 1 (last value carried forward); set kw = Step 3 keyword flag,z / index,GDELT (Steps 3-6),daily,news day d + 1
+national_sent_mean_z_rel,national news: mean standardised sentiment of the set's articles on day d - 1 (last value carried forward); set rel = Step 5c relevance rule,z / index,GDELT (Steps 3-6),daily,news day d + 1
+national_sent_smooth_kw,"national news: sentiment index: trailing weighted average of standardised scores, weights decay 5% per day; set kw = Step 3 keyword flag",z / index,GDELT (Steps 3-6),daily,news day d + 1
+national_sent_smooth_rel,"national news: sentiment index: trailing weighted average of standardised scores, weights decay 5% per day; set rel = Step 5c relevance rule",z / index,GDELT (Steps 3-6),daily,news day d + 1
+national_share_energy_oil,"national news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic energy_oil)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+national_share_food,"national news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic food)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+national_share_geopolitics,"national news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic geopolitics)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+national_share_inflation_prices,"national news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic inflation_prices)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+national_share_monetary,"national news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic monetary)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+national_share_negative_kw,national news: share of the set's articles labelled negative on day d - 1 (last value carried forward); set kw = Step 3 keyword flag,share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+national_share_negative_rel,national news: share of the set's articles labelled negative on day d - 1 (last value carried forward); set rel = Step 5c relevance rule,share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+national_share_relevant,national news: relevant articles / all scored articles of the group on day d - 1 (last value carried forward),share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+national_share_seasonal,"national news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic seasonal)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+national_share_weather,"national news: articles on the topic / all articles of the group on day d - 1, GDELT slot aggregates (last value carried forward) (topic weather)",share 0-1,GDELT (Steps 3-6),daily,news day d + 1
+national_tone_mean_kw,national news: mean GDELT tone of the set's articles on day d - 1 (last value carried forward); set kw = Step 3 keyword flag,z / index,GDELT (Steps 3-6),daily,news day d + 1
+national_tone_mean_rel,national news: mean GDELT tone of the set's articles on day d - 1 (last value carried forward); set rel = Step 5c relevance rule,z / index,GDELT (Steps 3-6),daily,news day d + 1
